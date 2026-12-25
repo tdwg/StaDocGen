@@ -80,7 +80,7 @@ flowchart LR
 
 ## Known loose ends (found while indexing, 2026-12-24)
 Observations, not fixes. Verify before acting; the three marked ✓ were re-checked against the code.
-- ✓ `mids/app/templates/resources.html` prints `{{ tools_markdown }}` but the `/resources/` route passes `content_markdown`, so `md/resources-content.md` never renders.
+- Resolved 2026-12-24: `mids/app/templates/resources.html` no longer prints the resources markdown; `md/resources-content.md` is a headings-only stub upstream in tdwg/mids. Restore a `{{ content_markdown }}` line in the template once the upstream content is filled in.
 - ✓ `mids/app/static/custom/js/mappings-filters.js` fetches the hardcoded production URLs `https://mids.tdwg.org/api/*.json` (relative `/api/...` fetches are commented out), so the filterable mappings table reads live data even on the dev server; `base.html` loads it on every page.
 - ✓ `minext/app/templates/includes/global/page-footer.html` still links to the Latimer Core GitHub repo.
 - `mids/app/templates/levels.html` has no route and includes templates that do not exist; `includes/information-elements/mappings-table.html` is never rendered.
