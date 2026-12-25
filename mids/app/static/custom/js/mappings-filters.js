@@ -3,8 +3,21 @@
 		let allData = [];
         let filteredData = [];
 
-        // Fetch data and filters when page loads
+        // API URLs come from data attributes on #mappingsTable, written by Jinja
+        // with url_for() so Frozen-Flask emits paths relative to the page
+        // (e.g. ../api/filters.json). Never hardcode a host here: the site is
+        // served from more than one base URL (dev server, GitHub Pages, custom domain).
+        let filtersUrl = null;
+        let dataUrl = null;
+
+        // Fetch data and filters when page loads, only on pages with the mappings table
         window.addEventListener('DOMContentLoaded', async () => {
+            const table = document.getElementById('mappingsTable');
+            if (table === null) {
+                return;
+            }
+            filtersUrl = table.dataset.filtersUrl;
+            dataUrl = table.dataset.dataUrl;
             await loadFilters();
             await loadData();
             setupEventListeners();
@@ -13,8 +26,7 @@
         // Load filter options from Flask backend
         async function loadFilters() {
             try {
-                const response = await fetch('https://mids.tdwg.org/api/filters.json');
-//                const response = await fetch('/api/filters.json');
+                const response = await fetch(filtersUrl);
                 const filters = await response.json();
 
                 // Populate level dropdown
@@ -54,8 +66,7 @@
         // Load table data from Flask backend
         async function loadData() {
             try {
-                const response = await fetch('https://mids.tdwg.org/api/data.json');
-//                const response = await fetch('/api/data.json');
+                const response = await fetch(dataUrl);
                 allData = await response.json();
                 filteredData = [...allData];
                 renderTable();

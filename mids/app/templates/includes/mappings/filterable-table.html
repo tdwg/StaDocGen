@@ -48,7 +48,9 @@
     <div class="term-table-wrapper">
         <div class="table-responsive print-avoid">
             <div class="table-container table-responsive">
-                <table id="mappingsTable" class="table table-striped table-bordered">
+                <table id="mappingsTable" class="table table-striped table-bordered"
+                       data-filters-url="{{ url_for('get_filters') }}"
+                       data-data-url="{{ url_for('get_data') }}">
                     <thead>
                         <tr>
                             <th>Level</th>

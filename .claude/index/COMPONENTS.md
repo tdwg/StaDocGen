@@ -81,7 +81,7 @@ flowchart LR
 ## Known loose ends (found while indexing, 2026-12-24)
 Observations, not fixes. Verify before acting; the three marked ✓ were re-checked against the code.
 - Resolved 2026-12-24: `mids/app/templates/resources.html` no longer prints the resources markdown; `md/resources-content.md` is a headings-only stub upstream in tdwg/mids. Restore a `{{ content_markdown }}` line in the template once the upstream content is filled in.
-- ✓ `mids/app/static/custom/js/mappings-filters.js` fetches the hardcoded production URLs `https://mids.tdwg.org/api/*.json` (relative `/api/...` fetches are commented out), so the filterable mappings table reads live data even on the dev server; `base.html` loads it on every page.
+- Resolved 2026-12-24: `mappings-filters.js` now takes its API URLs from data attributes on `#mappingsTable` (filled with `url_for`, so frozen pages get `../api/*.json`) and does nothing on pages without the table.
 - ✓ `minext/app/templates/includes/global/page-footer.html` still links to the Latimer Core GitHub repo.
 - `mids/app/templates/levels.html` has no route and includes templates that do not exist; `includes/information-elements/mappings-table.html` is never rendered.
 - Unreferenced files: `mids/app/md/mids_public_review_landing_page.md` (duplicate of the hyphenated file), `ltc/app/md/*-fr.md` at the `md/` root (duplicates of `md/fr/`), `ltc/app/static/custom/css/bs-callouts.css`, `logo.css`/`fullscreen.js`/`svg-pan-zoom.js` in MIDS, `minext/app/data/sources/chrono.csv`, `minext/app/data/output/minext-namespaces.csv` and `minext-target.csv`, `minext/app/md/requirements-header.md`.
