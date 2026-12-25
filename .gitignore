@@ -257,3 +257,9 @@ tdwg-metadata/~$tdwg-metadata-fields.xlsm
 
 # publish_build.py docs backups
 backups/
+
+# deep-init (Claude Code): personal and regenerated files
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/index/manifest.json
+*.tmp

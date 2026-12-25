@@ -1,0 +1,13 @@
+{
+  "created": "2026-12-24T19:01:30+00:00",
+  "tool": "deep-init",
+  "version": "1.0.0",
+  "updated": "2026-12-24T19:01:30+00:00",
+  "options": {
+    "scope": "local",
+    "sandbox": false,
+    "no_synced_skills": false,
+    "block_outside_reads": true,
+    "project_index": true
+  }
+}

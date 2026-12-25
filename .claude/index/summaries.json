@@ -1,0 +1,1493 @@
+{
+  "schema": 1,
+  "units": {
+    ".claude/settings.json": {
+      "hash": "a74a3ff6cca8",
+      "summary": "Claude Code project permissions: denies reading `.env`, key/cert files, `secrets/**`, credential JSONs (allows `.env.example`); sets `respectGitignore`.",
+      "component": "tooling",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    ".env.example": {
+      "hash": "477a04e99e86",
+      "summary": "Template for `.env` read by `publish_build.py`: `MIDS_REPO`, `LTC_REPO`, `MINEXT_REPO` local clone paths and optional `BACKUP_DIR` for docs/ zips.",
+      "component": "publishing",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    ".gitattributes": {
+      "hash": "b12adc680fb2",
+      "summary": "Forces LF line endings repo-wide (CRLF for .bat) and marks binaries; exempts four MIDS output TSVs that `freeze.py` parses with `lineterminator='\\r'` so they keep CRLF byte-for-byte.",
+      "component": "tooling",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    ".gitignore": {
+      "hash": "0158d555631d",
+      "summary": "Standard Python/JetBrains ignores plus project-specific ones: `.env`, `backups/` from publish_build, Claude local settings and index manifest, `/build/**`, tdwg-metadata Excel lock files.",
+      "component": "tooling",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "CLAUDE.md": {
+      "hash": "ddaef1f4ad49",
+      "summary": "Claude Code guidance: what StaDocGen is, the per-namespace instance layout, run/build/publish commands, data refresh pipelines per instance, and conventions (trailing-slash routes, lineterminator quirks).",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "LICENSE.txt": {
+      "hash": "e9101bd4e253",
+      "summary": "Creative Commons Attribution 4.0 International license text covering the repository.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "README.md": {
+      "hash": "1bcf1dbd2a45",
+      "summary": "Project overview and operator manual: file naming conventions, instance folder layout, venv/pip setup, `flask run` testing, `python freeze.py build`, copying build to a standard's docs/, routes.py-vs-freeze.py differences, conda caveat.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "__init__.py": {
+      "hash": "42e88288f3cb",
+      "summary": "Root package marker that re-exports `get_project_root` from `globals`; lets utility scripts import repo-level helpers after adding the root to `sys.path`.",
+      "component": "tooling",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/README.md": {
+      "hash": "339035d46f57",
+      "summary": "Explains that docs/ holds markdown exported in 2025 from a discontinued Writerside documentation project.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/admin/pandas_warnings_20261002.md": {
+      "hash": "5db42d25156e",
+      "summary": "Captured console log of pandas `ChainedAssignmentError` FutureWarnings raised by `mids/app/freeze.py` (anchor_name assignments around lines 121-128) when building; a to-fix note, not documentation.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/Building-Docs.md": {
+      "hash": "a87580a360a9",
+      "summary": "Why and how Frozen-Flask is used to freeze the Flask app into static HTML for GitHub Pages; lists the routes.py-vs-freeze.py differences (leading/trailing slashes, run from app dir).",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/File-Specifications.md": {
+      "hash": "8e6712c152b9",
+      "summary": "Specifies the required/optional documentation pages (home, terms-list, quick-reference, resources) with URL slugs and the `[page-slug]-[block].md` markdown content-file naming convention.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/Latimer-Core.md": {
+      "hash": "234039eb16a8",
+      "summary": "Instance notes for LtC: docs/repo URLs, source CSV layout in the tdwg/ltc repo, and the ordered transformation scripts to run after refreshing source files (terms, paths, skos, sssom).",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/MIDS.md": {
+      "hash": "574d2e317874",
+      "summary": "Instance notes stub for MIDS: dev docs URL, GitHub repo, and history (first iteration a fork, second a `/mids` instance folder); folder structure left blank.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/Markdown-Workflow.md": {
+      "hash": "cd5090e13377",
+      "summary": "Explains instance-notes pages, how forked (non-TDWG, e.g. OpenDS) instances differ from local folders, and the Instance Note template fields; title says 'Instance Notes' despite filename.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/Markdown-and-Templates.md": {
+      "hash": "0eba03049351",
+      "summary": "Design rationale for templating per-standard markdown headers from a yaml field set so all TDWG docs sites share structure; a goals/discussion note rather than a how-to.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/OpenDS.md": {
+      "hash": "c194e1e06866",
+      "summary": "Mostly empty instance-notes template for the DiSSCo openDS data model, flagged as a forked instance living outside this repo.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/Overview.md": {
+      "hash": "e18f72b5c0e2",
+      "summary": "High-level purpose of StaDocGen: harmonise TDWG standards docs using the same CSVs that generate RDF, and why each standard needs its own copied instance folder (non-modular Flask templates).",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/Templates.md": {
+      "hash": "c1b1a70b7412",
+      "summary": "Placeholder for general notes on markdown and Jinja templates; contains only a heading and a 2024 last-modified date.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/Usage-Notes.md": {
+      "hash": "7fc17053d74f",
+      "summary": "Dated working log from generating LtC pages (2023-2024): namespace CSV rename/column fixes, a merge that dropped terms, header templating; useful for understanding past data workarounds.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "docs/md/Utilities.md": {
+      "hash": "092c28f669d7",
+      "summary": "Notes that utility scripts are developed here but reliable ones are deployed to a separate `stadocgen-utils` repository; brief and dated 2023.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "globals.py": {
+      "hash": "fbec5e620836",
+      "summary": "Repo-root path helpers for utility scripts: `get_project_root`, `get_data_root`, `get_today`; `get_media_directory` returns a hardcoded `H:/media` path.",
+      "component": "tooling",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "init.bat": {
+      "hash": "eddccb2ea9a4",
+      "summary": "Windows convenience script that activates `.venv-stadocgen` and clears the console; note the venv name differs from the `.stadocgen-venv` used in README/CLAUDE.md.",
+      "component": "tooling",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "instances.md": {
+      "hash": "00dfbb0c357e",
+      "summary": "Table of StaDocGen instances (dwc, ltc, metaschemas, mids, minext) with path, repo and lifecycle status (Planning/Design/Maintenance), plus ISO-sourced definitions of each stage.",
+      "component": "docs",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/Translations-README.md": {
+      "hash": "a95f8775b0be",
+      "summary": "Documents why the LtC automated translation workflow is not functional: duplicate term records across classes must be removed by hand and borrowed terms are not translated by Crowdin.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/__init__.py": {
+      "hash": "d6733c33b344",
+      "summary": "Makes `flask run` from `ltc/` work by `os.chdir` into `app/` (so freeze.py's relative paths resolve) then importing `app` from `freeze`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/README.md": {
+      "hash": "7a4b6b1178f2",
+      "summary": "One-table note describing LtC data folders: `output` (transformed files for pages) vs source files preserved verbatim from github.com/tdwg/ltc.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/output/latimer-translations.csv": {
+      "hash": "f4aaa5ae2d83",
+      "summary": "Multilingual LtC term table (label/definition/usage/notes/examples suffixed by language code for 11 languages) keyed by `term_localName` and organizing class; copy of the Crowdin-derived source.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/output/ltc-datatypes.csv": {
+      "hash": "562150fe9ddc",
+      "summary": "Per-term datatype lookup (namespace, class_name, term_local_name, datatype, compound_name) joined into the LtC term list by the transformation scripts.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/output/ltc-fr-translations.csv": {
+      "hash": "bfec84b73bba",
+      "summary": "French-only extraction (term_local_name, label_fr, definition_fr, usage_fr, notes_fr, examples_fr) used to build the translated termlist for the `/terms/fr/` page.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/output/ltc-namespaces.csv": {
+      "hash": "dfbb03a91b9a",
+      "summary": "Prefix-to-IRI lookup (`namespace` with trailing colon, `namespace_iri`) joined to terms to form full term IRIs; prefixes include the colon on purpose to match termlist values.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/output/ltc-sssom.csv": {
+      "hash": "7a221b1d9f18",
+      "summary": "SSSOM mappings of LtC terms to external vocabularies (subject/predicate/object ids and labels, justification, authors) plus derived `compound_name`/`term_iri`; merged into terms by `freeze.py` for the terms pages.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/output/ltc-termlist.csv": {
+      "hash": "c947bedeea88",
+      "summary": "Normative LtC term list consumed by `freeze.py` for `/terms/` and `/quick-reference/`: namespace, label, definition, usage, rdf_type, class, required/repeatable flags, dates, derived compound_name/term_iri/version IRI/datatype.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/output/ltc-translations-termlist.csv": {
+      "hash": "026751183d04",
+      "summary": "The English termlist columns plus `label_fr`/`definition_fr`/`usage_fr`/`notes_fr`; read by `freeze.py` `terms_fr()` for the French terms page.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/sources/*.csv": {
+      "hash": "d0ab56d4b696",
+      "summary": "Verbatim copies of tdwg/ltc source CSVs (terms, categories, datatypes, namespaces, SSSOM mapping, Crowdin translations, Darwin Core translations incl. a duplicate `dwcTranslations.csv`); inputs to the utils transformations, never edited here.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/sources/README.md": {
+      "hash": "372bd3d47185",
+      "summary": "States that source CSVs are unaltered copies from the LtC repo and logs the hand-made `ltc-borrowed-terms-translations.csv` and its 2025 manual merge into the translations file.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/sources/fr/README.md": {
+      "hash": "c180f80a0464",
+      "summary": "Two-line note: folder holds French translations of LtC CSVs named `[filename]-fr.csv`.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/data/sources/translation-disclaimer.md": {
+      "hash": "92c099f30e66",
+      "summary": "Markdown callout shown on translated pages: translation quality caveat, call for volunteer translators, TDWG and LtC translation contacts and French attribution.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/freeze.py": {
+      "hash": "50b4a6cbeccc",
+      "summary": "The LtC Flask app and Frozen-Flask entry point: routes `home`, `home_fr`, `terms`, `terms_fr`, `quickReference`, `docResources` render md + termlist/SSSOM CSVs into templates; `python freeze.py build` freezes to build/, else serves on port 8001.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "ltc/app/md/fr/home-content-fr.md": {
+      "hash": "7cadc6c2911d",
+      "summary": "French homepage intro and \"Pour commencer\" link list, rendered by `home_fr` (`/fr/`) as `home_markdown`; links to `terms/` and `quick-reference/` are relative.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/fr/termlist-header-fr.md": {
+      "hash": "4912503e9248",
+      "summary": "French normative header for the term list page (`/terms/fr/`): title/version/IRI metadata block, abstract, contributors, sections 1–3 with `<span id=...>` anchors matching `sidebar-fr.html`; passed as `headerMarkdown`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/fr/translation-disclaimer-fr.md": {
+      "hash": "64a4f009e1cd",
+      "summary": "French translation-quality disclaimer and translator attribution (point of contact Elie Saliba), rendered as `translationDisclaimer` on `/fr/` and `/terms/fr/`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/fr/translation-disclaimer-header-fr.md": {
+      "hash": "b88728fbc8e9",
+      "summary": "One-line French heading `## 4 Contenu traduit` with anchor `4-translation-disclaimer`, read by `terms_fr` as `translationDisclaimerHeader` above the disclaimer.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/home-content-fr.md": {
+      "hash": "7cadc6c2911d",
+      "summary": "Byte-identical duplicate of `md/fr/home-content-fr.md` left at the md root; `freeze.py` only reads the `md/fr/` copy, so unused.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/home-content.md": {
+      "hash": "e2d73b26f3c1",
+      "summary": "English homepage body for `/`: LtC description, Maintenance Group member list with ORCID icons (absolute `/static/...` image paths), and \"Getting started\" links; rendered as `home_markdown`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/quick-reference-header.md": {
+      "hash": "1c7ef9701c5d",
+      "summary": "Single non-normative intro paragraph for `/quick-reference/`, rendered as `headerMarkdown` above the required-terms and per-class term tables.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/resources-header.md": {
+      "hash": "4820bb5f202b",
+      "summary": "Two-line heading and blurb for the `/resources/` page, rendered as `headerMarkdown` by `docResources`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/sssom-reference.md": {
+      "hash": "5d3097dbcc74",
+      "summary": "SSSOM specification/repository links and full citation with anchor `sssom-ref`; rendered as `sssomRefMarkdown` on `/resources/` and linked from the SKOS mapping tables.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/termlist-header-fr.md": {
+      "hash": "4912503e9248",
+      "summary": "Duplicate of `md/fr/termlist-header-fr.md` at the md root; not read by `freeze.py` (it builds the path `md/fr/termlist-header-fr.md`), so unused.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/termlist-header.md": {
+      "hash": "fe54a02ed3ba",
+      "summary": "English normative header of the term list (`/terms/`): metadata block (version IRI `rs.tdwg.org/ltc/doc/list/2024-02-28`), abstract, sections 1 Introduction, 2 Borrowed vocabulary, 3 Namespaces with `<span id>` anchors used by `sidebar.html`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/translation-disclaimer-fr.md": {
+      "hash": "91d72bd5920b",
+      "summary": "Same French disclaimer text as `md/fr/translation-disclaimer-fr.md` (differs only in line endings); not read by `freeze.py`, so unused.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/translation-disclaimer-header.md": {
+      "hash": "137442cf53f6",
+      "summary": "One-line heading `## 4 Translations` with anchor `4-translation-disclaimer`, read by `terms` as `translationDisclaimerHeader`; `home` reads it too but does not pass it to the template.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/md/translation-disclaimer.md": {
+      "hash": "95a8b997d9f8",
+      "summary": "English translation-quality disclaimer, TAG chair contact, and French translation attribution; rendered as `translationDisclaimer` on `/` and `/terms/`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/meta.yml": {
+      "hash": "3accc35511d5",
+      "summary": "Standard metadata loaded into `meta` by `freeze.py`: `title`, `acronym`, `documentation-landing-page`, `github-repo`, plus informational `source-data-files` (pinned tdwg/ltc commit URLs) and `last-modified`; `stadocgen-path` is unused.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/static/assets/theme/css/main.css": {
+      "hash": "b00a30fb4cc2",
+      "summary": "Minified Bootstrap 5.1.3 build recolored for TDWG (`--bs-primary: #617E3E` green, `--bs-secondary: #043B58` navy) with appended theme rules for `body>footer`, `.team-member`, `.orcid`; shared theme, do not edit.",
+      "component": "theme",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/static/assets/theme/css/pygments.css": {
+      "hash": "03036885211b",
+      "summary": "Pygments `default.css` syntax-highlighting classes under `.highlight`, copied from richleland/pygments-css; linked in `base.html` but no page emits highlighted code.",
+      "component": "theme",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/static/custom/css/bs-callouts.css": {
+      "hash": "a48a45b43f7a",
+      "summary": "Third-party `.bs-callout` / `.bs-callout-{primary,success,danger,warning,info}` message-box styles (ma-zal, 2015); not linked from `base.html` or any template, so unused.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/static/custom/css/custom.css": {
+      "hash": "2dee01a49850",
+      "summary": "Per-instance overrides on top of the theme: `.custom-bg-color`, `nav-link-active`, term tables (`table.table-terms`, `table.table-sssom` nested SKOS collapse indicators), `.badge-class`/`.badge-property`, multi-column term lists (`.list-3-col`), help `.popover`, mermaid `.diagram-wrapper` and `#objectGroupClassDiagram` sizing, fullscreen toggle button.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/static/custom/css/logo.css": {
+      "hash": "ebc3048b78ab",
+      "summary": "Positions the LtC logo absolutely in the page header via `.logo-wrapper` / `img.custom-logo` (max 120px); used by `includes/home/page-header.html`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/static/custom/css/print.css": {
+      "hash": "5f8b26308322",
+      "summary": "Print-media stylesheet (`media=\"print\"` in `base.html`): hides navbar, TOC and sidebar column, widens `main`, appends `href` after external links, forces 12pt text, and uses `.print-avoid` to keep each term table on one page.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/static/custom/js/app-script.js": {
+      "hash": "6214f8315f32",
+      "summary": "jQuery init for SKOS help popovers (`data-bs-toggle=\"popover\"`, `.poplink`) plus three hard-coded Mermaid definitions rendered into `#masterClassDiagram`, `#objectGroupClassDiagram`, `#objectGroupERDiagram` with `svgPanZoom`; class/attribute lists duplicate the term data by hand, not generated.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/static/custom/js/fullscreen.js": {
+      "hash": "6ba5fdee64ec",
+      "summary": "`openFullscreen(diagram)` switch over letter codes A–D, C1, C2 that calls `requestFullscreen` on `#er-diagram-1..4`, `#objectGroupClassDiagram`, `#masterClassDiagram`; used by Resources page diagram buttons.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/static/custom/js/svg-pan-zoom.js": {
+      "hash": "294765ee10fa",
+      "summary": "Vendored svg-pan-zoom v3.6.1 (ariutta) unminified library providing the `svgPanZoom` global used by `app-script.js` on Mermaid diagrams; do not edit.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/404.html": {
+      "hash": "987269cf0f9b",
+      "summary": "Not-found page extending `base.html` with the home `page-header.html`; registered via `@app.errorhandler(404)` but never frozen, since GitHub Pages serves its own 404.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/500.html": {
+      "hash": "198e3ce2cca1",
+      "summary": "Server-error page extending `base.html`, registered via `@app.errorhandler(500)`; dev-server only, not part of the frozen build.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/README.md": {
+      "hash": "f0e06994f5d3",
+      "summary": "Explains the template layout: page templates plus `base.html` at root, `includes/` partials, and `<lang>/includes/` overrides that fall back to the default includes (fallback is actually an explicit `if languageCode == 'en'` in `term-list.html`, not automatic).",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/base.html": {
+      "hash": "fa54175e525b",
+      "summary": "Shared HTML shell: `<title>` from `title`+`pageTitle`, Google Fonts (Lora, Marck Script), theme CSS, `custom.css`/`logo.css`/`print.css`, `{% block main %}`, global navbar/footer includes, and scripts (jQuery, Bootstrap, Mermaid from jsdelivr CDN, `svg-pan-zoom.js`, `fullscreen.js`, `app-script.js`); `og:url` hard-coded to tdwg.github.io/ltc/list/.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/fr/home-fr.html": {
+      "hash": "99adb6c860d5",
+      "summary": "French homepage template for `/fr/`: renders `home_markdown` then `<h2>Traductions</h2>` and `translationDisclaimer`; identical structure to `home.html` except the heading text.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/fr/includes/term-list/sidebar-fr.html": {
+      "hash": "22f476707656",
+      "summary": "French \"Sur cette page\" `.toc` for `/terms/fr/`, included dynamically by `term-list.html` when `languageCode == 'fr'`; anchors mirror the English sidebar but section numbering (4/5/6) is inconsistent with the French index/table headings.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/fr/includes/term-list/sssom-table-fr.html": {
+      "hash": "c8cc7bc7134e",
+      "summary": "French-labelled SKOS mapping sub-table (`table-sssom`, collapsible rows over `sssom` matching `term_iri` and `class_name`); not included anywhere—`termlist-table-fr.html` pulls the English `sssom-table.html`—so unused.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/fr/includes/term-list/termlist-index-fr.html": {
+      "hash": "81dd53db4200",
+      "summary": "French term index (section 5) for `/terms/fr/`: class list from `ltcCls` with `ObjectGroup` first, then per-class term links from `termsByClass` to `#Class_term` anchors; included by `term-list.html` for `languageCode == 'fr'`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/fr/includes/term-list/termlist-table-fr.html": {
+      "hash": "79446755cb26",
+      "summary": "French vocabulary tables (section 6) for `/terms/fr/`: one `table-terms` per row of `uniqueTerms`, preferring `label_fr`/`definition_fr`/`usage_fr`/`notes_fr` and falling back to English when the value is numeric (NaN); includes the English `sssom-table.html`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/home.html": {
+      "hash": "74d6ec181692",
+      "summary": "English homepage template for `/`: home `page-header.html`, `home_markdown`, then `<h2>Translations</h2>` and `translationDisclaimer` in a centered column.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/includes/global/navbar.html": {
+      "hash": "8a03eada49f2",
+      "summary": "Site navbar on every page: brand links to `landingPage`, Home/Terms dropdowns offering `url_for('home')`/`home_fr` and `terms`/`terms_fr`, Guide, Resources, GitHub; active state via `slug`; TDWG logo loaded from tdwg.github.io/chrono.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/includes/global/page-footer.html": {
+      "hash": "3903689517f1",
+      "summary": "Static TDWG footer with GitHub/RSS icon links, TDWG policy links and CC-BY 4.0 notice; `.custom-bg-color`; hard-codes the tdwg/ltc repo URL instead of `githubRepo`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/includes/global/page-header.html": {
+      "hash": "2a03b1e84a0f",
+      "summary": "Banner for terms/quick-reference/resources pages showing `pageTitle` and, when set, `languageLabel` (e.g. \"Français\") as a lead line.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/includes/home/page-header.html": {
+      "hash": "97b3d24f9fba",
+      "summary": "Homepage/error-page banner showing `title` in `{% block title %}` plus the LtC logo image (`custom/images/ltc-logo.png`) in `.logo-wrapper`; `bg-no-image` variant of the header.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/includes/quick-reference/page-header.html": {
+      "hash": "6dc988faf607",
+      "summary": "Alternate header rendering `title` + \"Quick Reference Guide\"; `quick-reference.html` includes the global `page-header.html` instead, so this appears unused.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/includes/quick-reference/quick-reference-list.html": {
+      "hash": "80a81530b9d0",
+      "summary": "Quick Reference body: for each class in `grplists` a button row of term links then one `table-compact` per term, indexing tuple positions (k[11] compound_name anchor, k[13] term_ns_name, k[3] definition, k[5] notes, k[6] backtick-split examples) and badging Class vs Property by `rdf_type`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:06+00:00"
+    },
+    "ltc/app/templates/includes/quick-reference/required-terms.html": {
+      "hash": "0a8159238706",
+      "summary": "Quick Reference 'Requirements' section: two tables of required classes and required terms iterating `requiredClasses` / `requiredTerms` DataFrames (`compound_name`, `is_required`) with anchor links into the term list.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/quick-reference/sidebar.html": {
+      "hash": "230f34afd1e0",
+      "summary": "Quick Reference 'On this page' TOC listing one anchor per class from `grplists`, forcing `ObjectGroup` first; included by quick-reference.html.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/quick-reference/termlist.html": {
+      "hash": "80a81530b9d0",
+      "summary": "Per-class term cards for Quick Reference indexing `grplists` termlist tuples positionally (k[0]..k[13]); appears unused, quick-reference.html includes quick-reference-list.html instead.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/resources/diagrams.html": {
+      "hash": "265d37225119",
+      "summary": "Resources page 'Diagrams' section: includes the class- and ER-diagram partials and a `#objectGroupERDiagram` placeholder; Mermaid rendering is done by static/custom JS.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/resources/diagrams/class-diagrams/ltc-green-class-diagram.html": {
+      "hash": "6be7e9f22c37",
+      "summary": "Fullscreen toggle button plus empty `#objectGroupClassDiagram` div; diagram markup is injected by `app-script.js`/`fullscreen.js` (`openFullscreen('C1')`). Resources page.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/resources/diagrams/class-diagrams/ltc-master-class-diagram.html": {
+      "hash": "ab12a6896d48",
+      "summary": "Fullscreen toggle button plus empty `#masterClassDiagram` div populated by `app-script.js`; `openFullscreen('C2')`. Included from resources/diagrams.html.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/resources/diagrams/er-diagrams/ltc-green-er-diagram.html": {
+      "hash": "b45d2de62ef6",
+      "summary": "Inline Mermaid `erDiagram` (`#er-diagram-2`) of ObjectGroup to context/classification classes, with fullscreen button `openFullscreen('B')`. Hand-maintained, not data-driven.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/resources/diagrams/er-diagrams/ltc-people-er-diagram.html": {
+      "hash": "f088e10193f2",
+      "summary": "Inline Mermaid `erDiagram` (`#er-diagram-4`) of ObjectGroup, OrganisationalUnit, PersonRole, Address, ContactDetail relationships; fullscreen via `openFullscreen('D')`. Hand-maintained.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/resources/diagrams/er-diagrams/ltc-red-dark-blue-er-diagram.html": {
+      "hash": "8e1905616e20",
+      "summary": "Inline Mermaid `erDiagram` (`#er-diagram-3`) covering Event, CollectionStatusHistory, TemporalCoverage, StorageLocation classes; fullscreen via `openFullscreen('C')`. Hand-maintained.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/resources/sidebar.html": {
+      "hash": "62178fb6c7e3",
+      "summary": "Static 'On this page' TOC for the Resources page linking `#sssom-ref` and `#diagrams`; no template variables.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/term-list/sidebar.html": {
+      "hash": "9b9d44e64046",
+      "summary": "Hardcoded numbered TOC (1 Introduction through 6 Vocabulary) for the English Term List page; anchors must match headings in md/termlist-header.md and the termlist partials.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/term-list/sssom-table.html": {
+      "hash": "309981800426",
+      "summary": "Collapsible 'SKOS Mappings' sub-table per term row showing `predicate_label`, `object_id`, `mapping_justification` with popover help; included by termlist-table.html (en and fr) when a mapping exists.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/term-list/termlist-index.html": {
+      "hash": "3988afd33091",
+      "summary": "Term List section 5 'Term index': class list from `ltcCls` and per-class term links from `termsByClass` (tuples `term_ns_name`, `term_local_name`), ObjectGroup first.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/includes/term-list/termlist-table.html": {
+      "hash": "aaebc5dd5e11",
+      "summary": "Term List section 6 'Vocabulary': one detail table per row of `uniqueTerms` (`term_iri`, `term_version_iri`, `definition`, `examples`), anchors `class_term`; includes sssom-table.html.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/quick-reference.html": {
+      "hash": "4fea171aac45",
+      "summary": "Page template for /quick-reference/: wraps `headerMarkdown`, required-terms.html and quick-reference-list.html with sidebar; expects `grplists`, `requiredTerms`, `requiredClasses`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/resources.html": {
+      "hash": "39d0cb29e56d",
+      "summary": "Page template for /resources/: renders `headerMarkdown`, `sssomRefMarkdown` and the diagrams partial beside a static sidebar.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/templates/term-list.html": {
+      "hash": "482927b8576a",
+      "summary": "Page template for /terms/ and /terms/fr/: switches on `languageCode` to include English or `fr/` sidebar/index/table partials; shows `translationDisclaimer` blocks and `languageLabel`.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/README.md": {
+      "hash": "6286faeb1a6a",
+      "summary": "Explains the LtC data refresh workflow: copy_source_files.py then terms, sssom, translation transformation scripts, output landing in data/output which freeze.py reads.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/analysis/terms-analysis.py": {
+      "hash": "d02b2fe20ff3",
+      "summary": "Ad-hoc checks on transformed output: copies ltc-termlist.csv to analysis/output, writes unique `term_local_name`/`rdf_type` pairs, prints terms missing from latimer-translations.csv. Path derived from CWD.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/file-utils/copy_build_files.bat": {
+      "hash": "1d65181941c9",
+      "summary": "Windows ROBOCOPY of ltc/app/build into hardcoded G:\\repos\\tdwg\\ltc\\docs with log file; predecessor of root publish_build.py.",
+      "component": "publishing",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/file-utils/copy_build_files.py": {
+      "hash": "dcce309f0cfe",
+      "summary": "Shallow-copies top-level files of ltc/app/build to hardcoded `target_dir` G:/repos/tdwg/ltc/docs via `copy_files()`; non-recursive, superseded by publish_build.py.",
+      "component": "publishing",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/file-utils/copy_source_files.py": {
+      "hash": "e799a49acf80",
+      "summary": "Downloads LtC term/namespace/datatype/SSSOM CSVs and translation CSVs from tdwg/ltc and rs.tdwg.org raw GitHub URLs into data/sources, and page markdown into md/ (`download_urls`, `download_md_urls`).",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/transformations/README.md": {
+      "hash": "5fda5056b6a1",
+      "summary": "Documents run order of LtC CSV transformation scripts and source/target paths for SKOS/SSSOM mapping files; partly stale (mentions skos_transformations.py, order differs from utils/README.md).",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/transformations/sssom_transformations.py": {
+      "hash": "cca1b4fc762b",
+      "summary": "Copies ltc_sssom_mapping.csv to data/output/ltc-sssom.csv and adds `term_local_name` (IRI prefix stripped), `compound_name` (subject_category.term) and `term_iri` for merging with the term list. CWD-relative paths.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/transformations/terms_transformations.py": {
+      "hash": "0148c382f375",
+      "summary": "Builds data/output/ltc-termlist.csv, ltc-namespaces.csv, ltc-datatypes.csv from data/sources: renames tdwgutility columns to `is_required`/`is_repeatable`, derives `class_name`, `compound_name`, `term_iri`, `term_version_iri`. CWD-relative paths.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/transformations/translation_transformations.py": {
+      "hash": "80a16ba37de6",
+      "summary": "Splits latimer-translations.csv into per-language ltc-<lang>-translations.csv for languages in translations.yml, then merges `label_fr`/`definition_fr` etc. onto the term list as ltc-translations-termlist.csv.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/app/utils/translations.yml": {
+      "hash": "26b0d300bf0c",
+      "summary": "List of translation languages (`Languages: code, label`; currently only fr) driving translation_transformations.py output files and read by freeze.py's French routes.",
+      "component": "ltc-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "ltc/main.py": {
+      "hash": "fd6976bf2976",
+      "summary": "Alternate dev entry point running the `app` package (which imports freeze.app) on port 5000 with debug; CLAUDE.md recommends `python freeze.py` from ltc/app instead.",
+      "component": "ltc",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/README.md": {
+      "hash": "8ee4d5ff445f",
+      "summary": "Explains why /api/filters.json and /api/data.json are frozen static files: GitHub Pages can't serve dynamic endpoints, the mappings page JS fetches them from tdwg.github.io/mids/api/.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/__init__.py": {
+      "hash": "c01438290f01",
+      "summary": "Stale package init creating a bare Flask `app` with no routes; not used by freeze.py, which builds its own app.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/api/data.json": {
+      "hash": "757f6c6c5cac",
+      "summary": "Generated records array of all MIDS SSSOM mappings (`sssom_subject_id`, `sssom_object_id`, `discipline`, `subject_url`) from mappings.tsv; written by write_filters_json.py / freeze.py and fetched by the mappings page JS.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/api/filters.json": {
+      "hash": "bddc209095f9",
+      "summary": "Generated filter option lists `levels`, `infoElements`, `disciplines` for the interactive mappings table, derived from mappings.tsv by write_filters_json.py and served frozen under /api/.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/data/README.md": {
+      "hash": "6185ab365fc7",
+      "summary": "Table of MIDS output files to producing scripts and the transformation sequence; partly stale (names csv outputs and scripts replaced by process_files.py / merge_source_files.py).",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/data/output/*.tsv": {
+      "hash": "15c378a18b53",
+      "summary": "Transformed TSVs read by freeze.py: information-elements, levels, examples, discipline_terms, schemas, master-list, per-discipline mids-<schema>-<discipline>-sssom(-unique) and combined mappings.tsv (`sssom_*`, `discipline`, `term_local_name`). Produced by utils/transformers/process_files.py and merge_source_files.py.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/data/source/*.tsv": {
+      "hash": "c0f174f5db87",
+      "summary": "Verbatim copies from tdwg/mids source/terms and source/mappings downloaded by copy-source-files.py: information_elements, levels, examples, discipline_terms, schemas and `mids_<schema>_<discipline>_1.sssom.tsv` with `sssom:`-prefixed columns. Do not hand-edit.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/data/source/README.md": {
+      "hash": "8ec67b193f06",
+      "summary": "Records provenance and copy dates of MIDS source files (DiSSCo mids-documentation, tdwg/mids information_elements and levels); dated 2024, predates current copy script URLs.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/data/source/SPECIFICATIONS.md": {
+      "hash": "5646f6cbb11a",
+      "summary": "Maps source TSV columns (levels.tsv, information_elements.tsv) to RDF/SKOS terms and lists column renames (`informationElement_localName` to `term_local_name`, `rdf_type`) expected by the transformers; partially filled in.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/data/source/mids_abcd2_biology_1.sssom.yml": {
+      "hash": "d616ec68a0f8",
+      "summary": "SSSOM mapping-set metadata for the ABCD 2.06 Biology mappings: `curie_map`, `mapping_set_id`, `object_type: abcd2`, `subject_type: biology`; companion to the same-named .tsv, copied from tdwg/mids.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/data/source/mids_abcd_biology_1.sssom.yml": {
+      "hash": "cca6f309ed91",
+      "summary": "SSSOM mapping-set metadata for ABCD Biology mappings (`mapping_set_id: mids_abcd_biology_1`, `object_type: abcd`); not in copy-source-files.py's URL list, so possibly a leftover of the abcd2 set.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/data/source/mids_dwc-a_biology_1.sssom.yml": {
+      "hash": "db9fc2f27a61",
+      "summary": "SSSOM mapping-set metadata for Darwin Core Archive Biology mappings: `curie_map` with dwc/dcterms/gbif prefixes, `object_type: dwc-a`, `mapping_date`; companion to mids_dwc-a_biology_1.sssom.tsv.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/data/source/mids_dwc-a_geology_1.sssom.yml": {
+      "hash": "907ce5bb4168",
+      "summary": "SSSOM MappingSet metadata for the Geology ↔ Darwin Core Archive mappings (`mapping_set_id` mids_dwc-a_geology_1, `curie_map` incl. chrono:, `object_type` dwc-a, `subject_type` geology). Downloaded verbatim from tdwg/mids by copy-source-files.py; only read by source_yaml_validator.py, not by freeze.py.",
+      "component": "mids-data",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/data/source/mids_dwc-a_paleontology_1.sssom.yml": {
+      "hash": "f20155141183",
+      "summary": "SSSOM MappingSet metadata for the Paleontology ↔ Darwin Core Archive mappings (`mapping_set_id` mids_dwc-a_paleontology_1, `curie_map`, `object_type` dwc-a, `subject_type` paleontology). Verbatim copy from tdwg/mids; validated by source_yaml_validator.py, not rendered by freeze.py.",
+      "component": "mids-data",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/data/source/mids_dwc-dp_biology_1.sssom.yml": {
+      "hash": "6ce4e9d5acb4",
+      "summary": "SSSOM MappingSet metadata for the Biology ↔ Darwin Core Data Package mappings (`mapping_set_id` mids_dwc-dp_biology_1, `curie_map` adds dwc-dp:, ac:, gbif:, `object_type` dwc-dp, `subject_type` biology). Verbatim copy from tdwg/mids; validated only, not rendered.",
+      "component": "mids-data",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/freeze.py": {
+      "hash": "5cae6cab4070",
+      "summary": "The MIDS Flask app and freezer: `/` (home-content.md + public-review landing md split by `split_review_sections`), `/information-elements/` (master-list, levels, examples, schemas, discipline_terms TSVs merged with pandas), `/mappings/` (mappings.tsv deduped), `/resources/` (tools.yml, glossary.yml), `/about/`, `/public-review/` (TOC from h2s, `highlight_section`), `/api/data.json` and `/api/filters.json` from mappings.tsv. `render_figures` turns image+caption paragraphs into figures; get_data writes api/data.json during the request; examples/mappings TSVs use lineterminator '\\r'. Run from app dir; `build` arg freezes.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/README.md": {
+      "hash": "b18e374a1d36",
+      "summary": "Two-line note that `md/` holds the page content markdown files for the MIDS instance.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/about-content.md": {
+      "hash": "355d7108e73b",
+      "summary": "Body of the About page (`about_markdown` in about.html): MIDS motivation, why 'digitisation' needs a harmonising framework, and context/history of minimum information standards. Mirrors tdwg/mids source/md.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/disciplines-section-header.md": {
+      "hash": "82b7aaaf79d9",
+      "summary": "One-paragraph intro to the Disciplines section of the Information Elements page (`disciplinesSectionHeaderMarkdown`): Biology, Geology, Paleontology each have a schema and mapping sets.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/glossary.yml": {
+      "hash": "ba53270d1440",
+      "summary": "Glossary terms (`glossary:` list of `prefLabel`, `definition`, `id`) rendered on the Resources page as `glossary_metadata`: Bare/Basic/Extended Record, Digital Specimen, Information Element, Levels of Digitisation, etc.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/home-content.md": {
+      "hash": "d9c96797ab4d",
+      "summary": "Main body of the home page (`home_markdown`): What is MIDS, getting-started links, aims, audience, using MIDS for digitization planning/prioritisation, how to calculate MIDS. Links are absolute to tdwg.github.io/mids.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/information-elements-header.md": {
+      "hash": "85aec715b791",
+      "summary": "SDS-style header for the Information Elements page (`headerMarkdown`): title, DRAFT version fields, contributor list with ORCIDs, citation, and `## 1 Introduction` with normative/non-normative status of columns.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/information-elements-section-header.md": {
+      "hash": "82d1d8666787",
+      "summary": "One-paragraph intro to the Information Elements table (`infoElementsSectionHeaderMarkdown`) defining the MIDS Information Element construct that groups database fields for presence calculation.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/mappings-header.md": {
+      "hash": "0d63bcc8de07",
+      "summary": "Explanatory header for the Mappings page (`headerMarkdown` in mappings.html): how MIDS uses SSSOM, mapping availability in tdwg/mids `mappings`, file naming by standard (dwc-a, abcd) and discipline via `object_type`/`subject_type`, and column semantics.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/mids-levels-section-header.md": {
+      "hash": "db4438fc9ef1",
+      "summary": "Short intro to the MIDS Levels section of the Information Elements page (`midsLevelsSectionHeaderMarkdown`): four cumulative levels, 0–1 generic, 2–3 split by discipline.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/mids-public-review-landing-page.md": {
+      "hash": "c9a9594f89d9",
+      "summary": "Public Review panel shown on the home page: herbarium-sheet figure with attribution (turned into a figure by `render_figures`), review dates (5 Oct–4 Dec 2026), 'What is Under Review' table, and 'How to Participate' h3 sections consumed by `split_review_sections`.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/mids-public-review-participation-detailed.md": {
+      "hash": "37c77463e6f9",
+      "summary": "Full Public Review page content (`/public-review/`): review period, manager contact, `## What is under review` (highlighted by `highlight_section`), resources table, GitHub-issue and feedback-workbook instructions; h2 headings feed the sidebar `toc`.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/mids_public_review_landing_page.md": {
+      "hash": "6bcd9206f473",
+      "summary": "Older underscore-named draft of the public review landing text with [START DATE]/[END DATE] placeholders and a longer participation section; not referenced by freeze.py, which uses the hyphenated file. Appears to be a stale near-duplicate.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/resources-content.md": {
+      "hash": "856266174d11",
+      "summary": "Skeleton headings only (Resources, Current MIDS Applications, Links, Supporting Documentation) rendered as `content_markdown` on the Resources page; the actual content comes from tools.yml and glossary.yml.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/sssom-reference.md": {
+      "hash": "553f670d3a2e",
+      "summary": "SSSOM citation block (`sssomReference` on the Mappings page, anchor `sssom-ref`): spec and repo links plus the Matentzoglu et al. 2022 Database citation.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/md/tools.yml": {
+      "hash": "475bfc292370",
+      "summary": "Tool profiles (`tools:` list with `title`, `description`, `github_repo`, `documentation_url`, `status`, `creators`, `last_updated`) for the Resources page: MIDS Calculator (R/Shiny, active), MIDS Checker (deprecated 2026), DiSSCo.",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/meta.yml": {
+      "hash": "c85888420e09",
+      "summary": "MIDS standard metadata loaded as `meta` in freeze.py: `title`, `acronym`, `links` (landing_page, github_repository), `tdwg_process_links` shown on the Public Review page, and `sources` URL lists (tabulated, markdown) that are informational only; `last_modified` is stale (20250218).",
+      "component": "mids",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/static/assets/theme/css/main.css": {
+      "hash": "670fd1ecbdf5",
+      "summary": "Vendored Bootstrap v5.1.3 (~10k lines) recompiled with the TDWG palette (`--bs-primary` #617e3e green, `--bs-secondary` #043b58 navy) and site footer/navbar rules appended at the end. Shared theme; do not edit, use static/custom instead.",
+      "component": "theme",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "mids/app/static/assets/theme/css/pygments.css": {
+      "hash": "03036885211b",
+      "summary": "Vendored pygments-css `default.css` syntax-highlighting palette for `.highlight` code blocks; loaded by base.html, identical copy in ltc and minext.",
+      "component": "theme",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/static/custom/css/custom.css": {
+      "hash": "1e07afc7c5f2",
+      "summary": "MIDS theme overrides: green `#04592D` via `.custom-bg-color`/`.nav-link-active`, collapsible `.table-sssom`/`.nested-table` mapping tables, `.review-panel`/`.doc-prose` home and public-review layouts, `.discipline-schema-list`, responsive `data-th` stacking.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/static/custom/css/logo.css": {
+      "hash": "ebc3048b78ab",
+      "summary": "Positions an absolute `.logo-wrapper` / `img.custom-logo` in the page header; header says LTC, not linked from MIDS base.html (unused), identical in ltc and minext.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/static/custom/css/print.css": {
+      "hash": "5f8b26308322",
+      "summary": "Print stylesheet (media=print in base.html): hides `.navbar`/`.toc`, widens `.col-lg-9`, appends hrefs after links, forces 12pt and `page-break-inside: avoid` on tables via `.print-avoid`.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/static/custom/js/app-script.js": {
+      "hash": "b93a5c45d729",
+      "summary": "jQuery on-ready: initialises Bootstrap `[data-bs-toggle=\"popover\"]` help popovers on SSSOM table headers, closes them on outside click, and expands the collapse targeted by `location.hash`.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/static/custom/js/fullscreen.js": {
+      "hash": "7e54f8dc65a9",
+      "summary": "`openFullscreen(diagram)` requests fullscreen on `#er-diagram-1..4`, `#green-class-diagram`, `#master-class-diagram` elements; none exist in MIDS templates and base.html does not load it (unused leftover, identical in minext).",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/static/custom/js/mappings-filters.js": {
+      "hash": "2c05cbba4eef",
+      "summary": "Drives the mappings page quick-reference table: `loadFilters`/`loadData` fetch hardcoded `https://mids.tdwg.org/api/filters.json` and `data.json`, populate `#levelFilter`/`#infoElementFilter`/`#disciplineFilter`/`#namespaceFilter`, `filterTable` re-renders `#tableBody`; loaded on every page by base.html.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/static/custom/js/svg-pan-zoom.js": {
+      "hash": "294765ee10fa",
+      "summary": "Vendored svg-pan-zoom v3.6.1 minified library for pan/zoom controls on SVG diagrams; not referenced by any MIDS template (unused), identical copy in ltc and minext.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/404.html": {
+      "hash": "987269cf0f9b",
+      "summary": "Not-found page rendered by the `page_not_found` errorhandler; extends base.html, includes `includes/home/page-header.html`, static 'Resource Not Found' heading, only `pageTitle` passed.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/500.html": {
+      "hash": "198e3ce2cca1",
+      "summary": "Server-error page rendered by the `internal_error` errorhandler; same shell as 404.html with home page-header include and a static heading.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/about.html": {
+      "hash": "78034b37069e",
+      "summary": "About page (`/about/`): global page-header plus a single column that outputs `about_markdown` rendered from md/about-content.md.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/base.html": {
+      "hash": "23a42d23b1f9",
+      "summary": "Root layout every MIDS page extends: `<title>` from `title`/`pageTitle`, links theme + `custom.css` + `print.css`, includes navbar and footer, defines `block main` and `block page_script`, loads jQuery/Bootstrap, app-script.js and mappings-filters.js globally; hardcoded og:url/favicon to tdwg.github.io/mids.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/home.html": {
+      "hash": "c6d009d30a3e",
+      "summary": "Home page (`/`): `.review-panel` of collapsible `<details>` built from `public_review.title/intro/sections/figure` (split_review_sections), optional `.home-figure` aside, then `home_markdown` and `lastModified` in `.home-main.doc-prose`.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/about/page-header.html": {
+      "hash": "eca90d76ca1e",
+      "summary": "Header band showing `title` inside a `block title`; not included by any template (about.html uses global/page-header.html), unused.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/global/navbar.html": {
+      "hash": "c1f484862d36",
+      "summary": "Top `#main-nav` navbar: brand links to `landingPage` with TDWG logo from tdwg.github.io/chrono, shows `acronym`/`title` by breakpoint, `url_for` links for all six routes with `nav-link-active` chosen by `slug`, GitHub icon to `githubRepo`.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/global/page-footer.html": {
+      "hash": "f4af46a5a62f",
+      "summary": "Site footer (`footer.custom-bg-color`): TDWG logo, hardcoded github.com/tdwg/mids and TDWG RSS/about/contact/policy links, CC-BY 4.0 `.footer-caption`; no template variables.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/global/page-header.html": {
+      "hash": "d8e177c5ef84",
+      "summary": "Green header band (`header.custom-bg-color`) printing `pageTitle` as `<h1>`; used by about, information-elements, mappings, resources and public-review pages.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/home/page-header.html": {
+      "hash": "eca90d76ca1e",
+      "summary": "Header band (`header.bg-no-image`) printing the standard `title` in a `block title`; included by home.html, 404.html and 500.html.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/information-elements/discipline-schemas.html": {
+      "hash": "0b0da28ba66d",
+      "summary": "Section 5.2: 4x3 grid (MIDS0..MIDS3 by Biology/Paleontology/Geology) of `ul.discipline-schema-list` items from `schemas` rows, each `<li id=identifier>` linking `#level` and `#informationElement`; twelve near-identical loops filtered inline.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/information-elements/disciplines.html": {
+      "hash": "f562d178ff80",
+      "summary": "Section 5/5.1 of information-elements page: outputs `disciplinesSectionHeaderMarkdown` then a `table.table-terms` of `disciplinesTerms` rows (term, definition, source link via `source_url`).",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/information-elements/information-elements-table.html": {
+      "hash": "c8a6c931c0b5",
+      "summary": "Section 6.1: one `table.table-terms` per rdf:Property row of `informationElements` (`term_local_name`, `term_uri`, definition, usage, purpose, `examples`, `isRequiredBy`, `examples_list` split on `|`), links to mappings anchors, includes mappings-table.html per term.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/information-elements/levels.html": {
+      "hash": "db2ff2767a69",
+      "summary": "Section 4 of information-elements page: `midsLevelsSectionHeaderMarkdown` then a table of `levels` rows (`level`, `alt_label`, `definition`, `purpose`) with `<tr id=term_local_name>` anchors.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/information-elements/mappings-table.html": {
+      "hash": "2291515dcb65",
+      "summary": "Per-term nested SSSOM table meant to list `mappings` rows matching `v['term_ns_name']` with `data-href` to `mapping-<n>` anchors; guarded by `v['mapping_justification'] is none` on a column master-list.tsv lacks and `mappings` is not passed to this route, so it never renders.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/information-elements/sidebar.html": {
+      "hash": "137f69ec554c",
+      "summary": "Static `.toc` 'On this page' sidebar for the information-elements page with hardcoded anchors (`#4-mids-levels`, `#5-disciplines`, `#52-discipline-schemas`, `#6-information-element-index`); must be edited by hand when sections change.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/mappings/abcd-collapsible-sssom-table.html": {
+      "hash": "5436352bb1af",
+      "summary": "Section 2.2 on mappings page: `mappings` rows with `object_namespace == 'abcd'` as Bootstrap collapse rows `#mapping-<n>`/`#collapse-<n>` (from `mapping_number`), expanding a `.nested-table` of SSSOM fields with popover help on each `<th>`.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/mappings/dwc-collapsible-sssom-table.html": {
+      "hash": "0cbc578f40b7",
+      "summary": "Section 2.1 on mappings page: same collapsible SSSOM layout as the ABCD table but for `object_namespace == 'dwc'`, `#accordian-tbody`, popovers attached to `th.popover-th`; largely duplicated markup with the ABCD include.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/mappings/filterable-table.html": {
+      "hash": "844597793779",
+      "summary": "Section 2.3 filter UI and empty `#mappingsTable`/`#tableBody` shell; `#namespaceFilter` options are static, the other selects and rows are filled client-side by mappings-filters.js from the frozen api JSON; `resetFilters()` button.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/mappings/sidebar.html": {
+      "hash": "8dcd3656d284",
+      "summary": "Static `.toc` for the mappings page linking `#1-mapping-specification`, `#2-1-dwc-mappings-table`, `#2-2-abcd-mappings-table`, `#2-3-filterable-quick-ref-table`.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/public-review/sidebar.html": {
+      "hash": "d6da79953cc2",
+      "summary": "Public-review `.toc` generated from the `toc` list (h2 `id`/`label` extracted in freeze.py) plus a fixed `#tdwg-ratification-process` entry.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/resources/glossary.html": {
+      "hash": "956cb9d3b0b8",
+      "summary": "Glossary grid on resources page: `glossary_metadata.glossary` entries as `.glossary-item` with `<h5 id=meta.id>` prefLabel, definition and sources; inline `<style>` for the two-column grid and a stray `</dl>`.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/resources/page-header.html": {
+      "hash": "728c8c478290",
+      "summary": "Header band showing `title` in a `block title`; identical to about/page-header.html and not included anywhere (resources.html uses global/page-header.html), unused.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/resources/sidebar.html": {
+      "hash": "b066f138d3c4",
+      "summary": "Static `.toc` for resources page linking `#1-tools` and `#2-glossary`; tools-table.html actually uses id `2-mids-tools`, so the Tools link targets the `<span id=\"1-tools\">` in resources.html.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/includes/resources/tools-table.html": {
+      "hash": "ebe7b1621ae8",
+      "summary": "One `table.table-tools` per entry in `tools_metadata.tools` (from md/tools.yml): caption `title`, description, `landing_page`/`download_url`/`documentation_url`/`github_repo` via `urlize`, optional `status` and `last_updated`.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/information-elements.html": {
+      "hash": "abd5dd68c0e1",
+      "summary": "Information Elements page (`/information-elements/`): DRAFT banner, `headerMarkdown`, then includes levels, disciplines, discipline-schemas and information-elements-table partials with the information-elements sidebar.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/levels.html": {
+      "hash": "ec75d6864199",
+      "summary": "Orphaned standalone MIDS Levels page: no route in freeze.py and it includes nonexistent `includes/page-header.html`, `mids-levels.html` and `information-elements-index.html`; would fail if rendered.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/mappings.html": {
+      "hash": "970439fcb59e",
+      "summary": "Mappings page (`/mappings/`): DRAFT banner, `headerMarkdown` and `sssomReference`, then `#dwc-mappings-anchor`/`#abcd-mappings-anchor`/`#filter-mappings-anchor` sections including the dwc, abcd and filterable table partials; empty `page_script` block.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/public-review.html": {
+      "hash": "bd3e9703ff22",
+      "summary": "Public Review page (`/public-review/`): `public_review_detailed_markdown` in `.doc-prose`, generated `toc` sidebar, `#tdwg-ratification-process` list from `tdwg_process_links` (meta.yml), `lastModified` footer.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/templates/resources.html": {
+      "hash": "fe620c9b21f4",
+      "summary": "Resources page (`/resources/`): sidebar, `{{ tools_markdown }}` (route passes `content_markdown`, so resources-content.md never renders), then tools-table and glossary includes.",
+      "component": "mids",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/utils/README.md": {
+      "hash": "577fe0f3312d",
+      "summary": "Explains the utils folder: `schemas/` scripts are informational only, `transformers/` must run after `copy-source-files.py` to produce the TSVs freeze.py reads.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/utils/copy-source-files.py": {
+      "hash": "83a616bb0dba",
+      "summary": "Downloads the MIDS source TSV/SSSOM files into `mids/app/data/source` and markdown/YAML content into `mids/app/md` from raw.githubusercontent.com/tdwg/mids via `download_urls`/`download_md_urls`; imports repo-root `globals.get_project_root`.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:02:13+00:00"
+    },
+    "mids/app/utils/transformers/README.md": {
+      "hash": "ced343f36342",
+      "summary": "Explains the MIDS data-refresh sequence (`source_yaml_validator.py` > `process_files.py` > `merge_source_files.py` > `write_filters_json.py`) and that Levels map to classes, Information Elements to properties.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "mids/app/utils/transformers/merge_source_files.py": {
+      "hash": "fc67666eeca2",
+      "summary": "Builds `output/master-list.tsv` by concatenating information-elements onto the term list, and `output/mappings.tsv` by stacking the four SSSOM files with `discipline` and `mapping_number`; derives paths from CWD, runs `merge_sources()` on import.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "mids/app/utils/transformers/process_files.py": {
+      "hash": "b41761c2616a",
+      "summary": "Chained source→output transforms: `process_source_mappings()` converts SSSOM `sssom:` columns to `sssom_`, adds `object_url`/`subject_url` and unique class-property TSVs; `transform_levels()` and `transform_information_elements()` add `rdf_type`, `term_ns_name`, examples lists. Uses both `globals.get_project_root()` and CWD-derived paths.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "mids/app/utils/transformers/source_yaml_validator.py": {
+      "hash": "ceecd2413c1c",
+      "summary": "Pre-flight check that every `.yaml`/`.yml` under `app/md` parses with `yaml.safe_load`; prints results, `validate_yaml_syntax()` appends to a module-level `results` list. Path derived from CWD.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "mids/app/utils/transformers/write_filters_json.py": {
+      "hash": "2932d7bdb12a",
+      "summary": "Generates the static \"API\" for the interactive mappings table: `filters.json` (unique `sssom_subject_category`, `sssom_subject_id`, `discipline`) and `data.json` (all rows) from `output/mappings.tsv`, written to both `app/api/` and `app/build/api/`.",
+      "component": "mids-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "mids/main.py": {
+      "hash": "ede89eee55ac",
+      "summary": "Stale entry point: runs `app` from `mids/app/__init__.py` on port 5011, but that package defines no routes, so it serves nothing; use `python freeze.py` instead.",
+      "component": "mids",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/README.md": {
+      "hash": "23a75da6528d",
+      "summary": "Required column headers for the MinExt source terms CSV (`term,label,class_name,material_scope,...,namespace_iri`), the keep-sources-verbatim rule, and the refresh order `copy_source_files.py` then `terms_transformations.py`.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/__init__.py": {
+      "hash": "580a54609b12",
+      "summary": "Stale Flask package init that imports `app.routes`, a module that does not exist; `freeze.py` is the real application and this file will fail if imported.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/data/README.md": {
+      "hash": "cd4503ab0534",
+      "summary": "One-line note that `data/` holds verbatim source CSVs plus their transformed output versions.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/data/output/metadata-termlist.csv": {
+      "hash": "fc14df3a60d0",
+      "summary": "Verbatim copy of `sources/metadata-terms.csv` (columns `label,term,column,definition,qualified_term,...,is_published`); `freeze.py` `/terms/` filters `is_published==True` to render the metadata-terms legend.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/data/output/minext-namespaces.csv": {
+      "hash": "31e27d916068",
+      "summary": "Prefix→IRI table (`namespace,namespace_iri` e.g. `geoext:`, `chrono:`, `dwc:`) written by `terms_transformations.py` with trailing colons added; not currently read by `freeze.py`.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/data/output/minext-target.csv": {
+      "hash": "6ec65610a2d9",
+      "summary": "Intermediate term list emitted by `terms_transformations.py` after adding `term_iri`/`term_ns_name` but before `last_published`, `assertion_type_iri` and quote cleanup; not read by `freeze.py`.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/data/output/minext-termlist.csv": {
+      "hash": "d81c31d79bd3",
+      "summary": "The term list `freeze.py` actually renders for `/terms/` and `/quick-reference/`: one row per class/property with `term_local_name`, `class_name`, `material_category`, `is_required`, `rdf_type`, `term_ns_name`, `assertion_type_iri`.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/data/sources/chrono.csv": {
+      "hash": "ea03788b168e",
+      "summary": "Chronometric Age extension term list copied from TDWG chrono (`iri,term_localName,label,definition,...,rdf_type,status`), 53 terms; not referenced by any MinExt script or route, apparently a reference copy.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/data/sources/metadata-terms.csv": {
+      "hash": "fc14df3a60d0",
+      "summary": "Upstream metadata-term definitions (`label,term,column,definition,qualified_term,tdwg_rdf_schema,is_published`) describing the columns of the term list, downloaded by `copy_source_files.py` from tdwg/mineralogy; do not hand-edit.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/data/sources/minext-term-list.csv": {
+      "hash": "9fd9c80696bb",
+      "summary": "Normative MinExt term list as downloaded from tdwg/mineralogy (`term,label,class_name,class_ns_name,material_category,definition,...,namespace_iri`); input to `terms_transformations.py`, never edited here.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/data/sources/namespaces.csv": {
+      "hash": "89a57109d4b1",
+      "summary": "Source prefix→IRI lookup (`namespace,namespace_iri`, prefixes without colons) for geoext, chrono, dwc, dcterms, rdf, rdfs, skos; copied and reformatted into output by `terms_transformations.py`.",
+      "component": "minext-data",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/freeze.py": {
+      "hash": "2b1d991693f2",
+      "summary": "The MinExt Flask app and freezer: routes `/` (`home-content.md`), `/terms/` (`termsByClass`, `metadataTerms`) and `/quick-reference/` (`grplists`, `requiredTerms`, `requiredClasses`) from `minext-termlist.csv`; `/material-categories/` is commented out. Reads `meta.yml` relative to CWD; `python freeze.py build` writes `build/`, dev server on port 7000.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/md/README.md": {
+      "hash": "b18e374a1d36",
+      "summary": "One-line note that `md/` holds the page content markdown files.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/md/home-content.md": {
+      "hash": "60783414472a",
+      "summary": "Homepage body rendered by `home()` into `home_markdown`: MinExt purpose statement and Getting Started links to the tdwg/mineralogy repo, normative term list and Darwin Core docs.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/md/material-categories-header.md": {
+      "hash": "c8aad798dc66",
+      "summary": "Intro for the (currently disabled) material-categories page: Compound Specimen Model definitions (`Compound Specimen`, `Constituent Part`) and Living Data 2025 links; only read by the commented-out `materialCategories()` route.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/md/quick-reference-header.md": {
+      "hash": "7d461f08c6ab",
+      "summary": "Non-normative disclaimer paragraph rendered as `headerMarkdown` at the top of `/quick-reference/`.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/md/requirements-header.md": {
+      "hash": "54ef9534ac53",
+      "summary": "Two-line \"Requirements\" heading intended for the required classes/terms tables; not currently opened by any `freeze.py` route.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/md/termlist-header.md": {
+      "hash": "e16ac4e88b22",
+      "summary": "Front matter for `/terms/` (`headerMarkdown`): title, date created, version IRIs marked Pending, abstract, contributors, creator and citation of the Mineralogy Extension List of Terms.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/meta.yml": {
+      "hash": "9e5a88993b20",
+      "summary": "Instance metadata read into `meta` by `freeze.py`: `title`, `acronym` (MinExt), `status: Draft` (triggers red DRAFT banner), `documentation-landing-page`, `github-repo`; `source-data-files`/`source-md-files` left empty.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/static/assets/theme/css/main.css": {
+      "hash": "b00a30fb4cc2",
+      "summary": "Vendored Bootstrap 5.1.3 build recolored for the TDWG theme (~10k lines); shared across instances and not meant to be edited, override in `custom/css/custom.css` instead.",
+      "component": "theme",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/static/assets/theme/css/pygments.css": {
+      "hash": "03036885211b",
+      "summary": "Vendored copy of richleland pygments-css `default.css` for syntax highlighting of fenced code blocks; linked from `base.html`, do not edit.",
+      "component": "theme",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/static/custom/css/custom.css": {
+      "hash": "d8a42e520529",
+      "summary": "Per-instance overrides on the shared theme: brand color `#992C34` via `.custom-bg-color`/`.custom-text-color`, term-list and SSSOM table styling, collapsible tables, RDF badges, Mermaid diagram and fullscreen rules, responsive breakpoints.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/static/custom/css/logo.css": {
+      "hash": "ebc3048b78ab",
+      "summary": "Positions an optional `.logo-wrapper img.custom-logo` in the page header; comment still says LTC and `base.html` does not link it.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/static/custom/css/print.css": {
+      "hash": "5f8b26308322",
+      "summary": "Print stylesheet (`media=\"print\"` in `base.html`): hides navbar/sidebar/TOC, widens content, prints `https://` link targets after anchors, avoids page breaks inside tables and headings.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/static/custom/js/app-script.js": {
+      "hash": "c8721465af0f",
+      "summary": "jQuery init for Bootstrap help popovers on `[data-bs-toggle=\"popover\"]` (click to open, outside-click to close) and `mermaid.initialize` with the forest theme for E-R diagrams.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/static/custom/js/fullscreen.js": {
+      "hash": "7e54f8dc65a9",
+      "summary": "`openFullscreen(diagram)` requests browser fullscreen for hardcoded diagram containers `er-diagram-1..4`, `green-class-diagram`, `master-class-diagram` by letter code; elements are looked up at load so missing IDs are null.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/static/custom/js/svg-pan-zoom.js": {
+      "hash": "294765ee10fa",
+      "summary": "Vendored svg-pan-zoom v3.6.1 library (browserify bundle) for panning/zooming rendered Mermaid SVG diagrams; loaded by `base.html`, do not edit.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/templates/404.html": {
+      "hash": "987269cf0f9b",
+      "summary": "Error page returned by `page_not_found` in `freeze.py`; extends `base.html` and includes `includes/home/page-header.html` with `pageTitle`.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/templates/500.html": {
+      "hash": "198e3ce2cca1",
+      "summary": "Error page returned by `internal_error` in `freeze.py`; same layout as 404 with an \"unexpected error\" heading.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/templates/base.html": {
+      "hash": "1dd49cf6a36e",
+      "summary": "Root layout for every MinExt page: `<title>` from `title`/`pageTitle`, loads theme CSS, `custom.css`, `print.css`, includes `global/navbar.html` and `page-footer.html`, and scripts (jQuery, Bootstrap, Mermaid CDN, svg-pan-zoom, fullscreen, app-script); exposes `block main`.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/templates/home.html": {
+      "hash": "4858c96799d0",
+      "summary": "Homepage template for `home()`: shows a red DRAFT heading when `status == 'Draft'`, then `home_markdown` and `lastModified`.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/templates/includes/global/navbar.html": {
+      "hash": "8f9a2d238014",
+      "summary": "Top navigation included by `base.html`: brand link to `landingPage`, Home/Terms/Quick Reference via `url_for('home'|'terms'|'quickReference')` with `slug` marking the active item, and `githubRepo` link.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/templates/includes/global/page-footer.html": {
+      "hash": "3903689517f1",
+      "summary": "Site footer included by `base.html` with TDWG logo, GitHub/RSS icons and TDWG policy links; still hardcodes the Latimer Core GitHub URL and alt text rather than `githubRepo`.",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/templates/includes/global/page-header.html": {
+      "hash": "b1227d410aff",
+      "summary": "Colored header band showing `pageTitle`, included by `term-list.html`, `quick-reference.html` and `material-categories.html` (home and error pages use `includes/home/page-header.html` instead).",
+      "component": "minext",
+      "updated": "2026-12-24T22:01:10+00:00"
+    },
+    "minext/app/templates/includes/home/home-content.html": {
+      "hash": "e204e107c6df",
+      "summary": "Static HTML copy of the MinExt task-group home page text (summary, goals, getting involved); not included by any template, `home.html` renders `home_markdown` from `md/home-content.md` instead.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/home/page-header.html": {
+      "hash": "728c8c478290",
+      "summary": "Hero header showing `title` from `meta.yml`; included by `home.html`, `404.html` and `500.html` (other pages use `includes/global/page-header.html`).",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/material-categories/constituent-part-terms-table.html": {
+      "hash": "13f7441dad52",
+      "summary": "Term/Class/Definition table of Property rows from `constituentPartTerms` (DataFrame, `material_category` == 'Constituent Part'); for the commented-out `/material-categories/` route in `freeze.py`.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/material-categories/diagrams/compound-model.html": {
+      "hash": "329bc729df33",
+      "summary": "Mermaid `erDiagram` sketch of Compound Specimen → Constituent Part → Constituent Part Name relationships; static, no template variables, not currently included by any page.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/material-categories/diagrams/material-diagrams.html": {
+      "hash": "ec9738ac6026",
+      "summary": "Mermaid `erDiagram` of dwc MATERIAL / COMPOUND SPECIMEN / CONSTITUENT PART attributes plus a resources list (DwC-DP QRG, Living Data 2025 talk); included by `material-categories.html` header block.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/material-categories/page-header.html": {
+      "hash": "335347457697",
+      "summary": "Hero header titled `{{ title }} Term Scope`; not included by `material-categories.html`, which uses the global header instead.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/material-categories/sidebar.html": {
+      "hash": "3c143d89a7ce",
+      "summary": "Static 'On this page' TOC linking `#1-specimen-terms` and `#2-constituent-part-terms` (anchors do not match the tables' `#3-mineral-scope-terms` ids); material-categories page sidebar.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/material-categories/specimen-terms-table.html": {
+      "hash": "bcefd636e5a8",
+      "summary": "Term/Class/Definition table of Property rows from `specimenTerms` (DataFrame, `material_category` == 'Specimen'), framed as proposed new Darwin Core terms; material-categories page (route currently disabled).",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/quick-reference/page-header.html": {
+      "hash": "6dc988faf607",
+      "summary": "Hero header titled `{{ title }} Quick Reference Guide`; not included by `quick-reference.html`, which uses `includes/global/page-header.html`.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/quick-reference/quick-reference-list.html": {
+      "hash": "843cf2c0054b",
+      "summary": "Main quick-reference body: per-class button index then one card table per term from `grplists` (positional tuples: label k[2], definition k[3], usage k[5], `examples` k[6] split on ' | ', `rdf_type` k[7], `material_category` k[14], `assertion_type_iri`); column order must match the `groupby` list in `quickReference()`.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/quick-reference/required-terms.html": {
+      "hash": "f5475153bdcd",
+      "summary": "Required Classes and Required Terms tables from `requiredClasses` / `requiredTerms` DataFrames (`namespace`, `term_local_name`, `label`, `class_name`, `is_required`), linking to `#compound_name` anchors; also prints undefined `requirementsMarkdown`.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/quick-reference/sidebar.html": {
+      "hash": "a5e6b9abd063",
+      "summary": "TOC of class anchors built from `grplists`, listing class `MineralName` first then the rest; quick-reference page sidebar.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/term-list/sidebar.html": {
+      "hash": "116516157a4f",
+      "summary": "Static numbered TOC for the term list page (Introduction, Borrowed Vocabulary, Namespaces, `#4-metadata-terms`, `#5-term-index`, `#6-vocabulary`); must match headings in `md/termlist-header.md`.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/term-list/termlist-header.html": {
+      "hash": "4d35c8956f9a",
+      "summary": "Renders `document_title` from an `ltcYml` loop, a Latimer Core leftover; `freeze.py` never passes `ltcYml` and no template includes it.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/term-list/termlist-index.html": {
+      "hash": "ed7894fab4e8",
+      "summary": "Section 5 term index: class list from `termsCls` (`class_ns_name`, `class_name`) and per-class term links from `termsByClass` tuples to `#Class_term` anchors in the vocabulary table.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/term-list/termlist-metadata-terms.html": {
+      "hash": "dbcb7c181cd5",
+      "summary": "Section 4 table of documentation metadata terms (`label`, `definition`, `qualified_term`) iterated from `metadataTerms`, the published rows of `data/output/metadata-termlist.csv`.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/includes/term-list/termlist-table.html": {
+      "hash": "1dde90725d43",
+      "summary": "Section 6 normative vocabulary: one table per row of `uniqueTerms` with anchors `class_name_term_local_name`, showing `label`, `definition`, `material_category`, `usage_note`, `note`, split `examples`; Term IRI shown as 'Pending'; -1/NaN cells skipped via `is number`.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/material-categories.html": {
+      "hash": "4917bdea34f4",
+      "summary": "Page layout for the disabled `/material-categories/` route: global header, sidebar, `headerMarkdown`, material ER diagram, then specimen and constituent-part term tables gated on `languageCode == 'en'`.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/quick-reference.html": {
+      "hash": "79b67b5b9858",
+      "summary": "Page layout for `/quick-reference/`: sidebar, DRAFT banner when `status == 'Draft'`, `headerMarkdown`, then `required-terms.html` and `quick-reference-list.html` includes.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/templates/term-list.html": {
+      "hash": "fc89ac537516",
+      "summary": "Page layout for `/terms/`: language-gated sidebar, `title` with `languageLabel`, `headerMarkdown`, then metadata-terms, term index and vocabulary includes; carries LtC-style translation branching though minext is English only.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/utils/copy_source_files.py": {
+      "hash": "41dae5f3241f",
+      "summary": "Downloads `minext-term-list.csv`, `metadata-terms.csv` and the three page markdown files from the tdwg/mineralogy GitHub repo into `minext/app/data/sources` and `md/`; imports repo-root `globals` (`get_project_root`), so run with the repo root on `sys.path`.",
+      "component": "minext-data",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/app/utils/transformations/terms_transformations.py": {
+      "hash": "3cf7996d3a06",
+      "summary": "Builds `data/output/minext-termlist.csv` from `sources/`: renames `term` to `term_local_name`, adds `compound_name`, `term_iri`, `term_ns_name`, `assertion_type_iri`, `last_published`, strips quotes, fills `is_required`; also copies namespaces and metadata CSVs; resolves paths as CWD `.parent.parent`, so run from this folder.",
+      "component": "minext-data",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "minext/main.py": {
+      "hash": "f181a8fac25d",
+      "summary": "Stale Flask entry point (`from app import app`, port 5000); `app/__init__.py` imports a nonexistent `routes` module, so this fails; use `python app/freeze.py` instead.",
+      "component": "minext",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "publish_build.py": {
+      "hash": "785c82db2dd5",
+      "summary": "CLI `python publish_build.py <ns> [--dry-run]`: ff-only pulls the standard's repo (path from `.env`), zips its docs/ to backups/, then replaces docs/ with `<ns>/app/build/`, never touching `CNAME`; does not commit.",
+      "component": "publishing",
+      "updated": "2026-12-24T22:02:05+00:00"
+    },
+    "tdwg-metadata/README.md": {
+      "hash": "b9f74e42bbfb",
+      "summary": "Explains the intent of the tdwg-metadata folder: publishing human-readable Frictionless Table Schemas for the source/transformed CSV metadata files of each standard; schema table is still empty.",
+      "component": "tdwg-metadata",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "tdwg-metadata/main.py": {
+      "hash": "f181a8fac25d",
+      "summary": "Stale Flask launcher (`from app import app`, port 5000) copied from an instance; there is no `app/` package here, so it cannot run.",
+      "component": "tdwg-metadata",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "tdwg-metadata/reference/README.md": {
+      "hash": "4eff1cc85dd4",
+      "summary": "States that files under `reference/` are copied from the rs.tdwg.org repository (2025-12-17) as reference for building the master metadata term list.",
+      "component": "tdwg-metadata",
+      "updated": "2026-12-24T19:06:13+00:00"
+    },
+    "tdwg-metadata/reference/rs.tdwg.org/*.csv": {
+      "hash": "181c6a2a0da9",
+      "summary": "Verbatim rs.tdwg.org term-list CSVs per vocabulary (`audubon`, `dwcore`, `latimer`, `humboldt`, `boolean`, ...): `<vocab>.csv` rows with `term_localName`, `label`, `rdf_type`, `tdwgutility_*`; `<vocab>-column-mappings.csv` maps columns to RDF predicates; `audubon-namespace.csv` lists CURIE prefixes. Reference only; nothing in the repo reads them.",
+      "component": "tdwg-metadata",
+      "updated": "2026-12-24T19:06:13+00:00"
+    }
+  }
+}
